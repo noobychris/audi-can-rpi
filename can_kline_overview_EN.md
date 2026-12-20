@@ -36,6 +36,7 @@ Measured on an Audi A4 B6, 2001, 1.8T (AVJ, Bosch ME7.5). Other models, engines 
 - 🟡 sent on the bus or present in the measuring block, but not yet confirmed on the car
 - ❔ control unit answers, value not checked yet
 - ❌ not available or not found
+- ⭐ values of particular interest that are missing on the infotainment CAN
 
 The small text is the source: CAN ID, or for K-Line `control unit: measuring block` (01 engine, 03 ABS/ESP, 17 instrument cluster).
 
@@ -59,7 +60,7 @@ The small text is the source: CAN ID, or for K-Line `control unit: measuring blo
 | &nbsp; | | | |
 | **Temperatures and fluids** | | | |
 | Coolant temperature | ✅ <sub>0x353</sub> | ✅ <sub>0x288, 0x420</sub> | ✅ <sub>01: 004</sub> |
-| Oil temperature | ❌ | ✅ <sub>0x420</sub> | ✅ <sub>01: 007</sub> |
+| ⭐ **Oil temperature** | ❌ | ✅ <sub>0x420</sub> | ✅ <sub>01: 007</sub> |
 | Intake air temperature | ❌ | ✅ <sub>0x380</sub> | ✅ <sub>01: 004</sub> |
 | Outside temperature | ✅ <sub>0x351</sub> | ✅ <sub>0x420</sub> | ✅ <sub>17: 002</sub> |
 | Fuel level | ❌ | ✅ <sub>0x320</sub> | ✅ <sub>17: 004</sub> |
@@ -67,7 +68,7 @@ The small text is the source: CAN ID, or for K-Line `control unit: measuring blo
 | &nbsp; | | | |
 | **Engine and electrics** | | | |
 | Battery voltage | ❌ | ❌ | ✅ <sub>01: 004</sub> |
-| Boost pressure, actual + specified | ❌ | ❌ | ✅ <sub>01: 115</sub> |
+| ⭐ **Boost pressure, actual + specified** | ❌ | ❌ | ✅ <sub>01: 115</sub> |
 | Ambient air pressure | ❌ | 🟡 <sub>0x588 ²</sub> | ✅ <sub>01: 113</sub> |
 | Air mass, injection time, ignition angle | ❌ | ❌ | ✅ <sub>01: 002/003</sub> |
 | Fuel trims (lambda adaptation) | ❌ | ❌ | ✅ <sub>01: 032</sub> |
