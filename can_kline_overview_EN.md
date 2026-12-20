@@ -39,10 +39,14 @@ Measured on an Audi A4 B6, 2001, 1.8T (AVJ, Bosch ME7.5). Other models, engines 
 
 The small text is the source: CAN ID, or for K-Line `control unit: measuring block` (01 engine, 03 ABS/ESP, 17 instrument cluster).
 
-### Driving
-
 | Value | Infotainment CAN | Drivetrain CAN | K-Line |
 |---|---|---|---|
+| **Infotainment** | | | |
+| RNS-E buttons and rotary knob | ✅ <sub>0x461</sub> | ❌ | ❌ |
+| RNS-E TV mode | ✅ <sub>0x661</sub> | ❌ | ❌ |
+| FIS text, radio + phone | ✅ <sub>0x261–0x267</sub> | ❌ | ❌ |
+| &nbsp; | | | |
+| **Driving** | | | |
 | Speed | ✅ <sub>0x351</sub> | ✅ <sub>0x1A0, 0x320 ¹</sub> | ✅ <sub>01: 001/005 ¹</sub> |
 | Engine RPM | ✅ <sub>0x353</sub> | ✅ <sub>0x280</sub> | ✅ <sub>01: 001</sub> |
 | Engine torque | ❌ | ✅ <sub>0x280 + 0x288</sub> | 🟡 <sub>01: 120</sub> |
@@ -52,33 +56,24 @@ The small text is the source: CAN ID, or for K-Line `control unit: measuring blo
 | Cruise control state + set speed | ❌ | 🟡 <sub>0x288</sub> | 🟡 <sub>01: 066</sub> |
 | Reverse gear | ✅ <sub>0x351</sub> | ❌ | ❌ |
 | Distance pulses | ✅ <sub>0x351</sub> | 🟡 <sub>0x5A0</sub> | ❌ |
-
-### Temperatures and fluids
-
-| Value | Infotainment CAN | Drivetrain CAN | K-Line |
-|---|---|---|---|
+| &nbsp; | | | |
+| **Temperatures and fluids** | | | |
 | Coolant temperature | ✅ <sub>0x353</sub> | ✅ <sub>0x288, 0x420</sub> | ✅ <sub>01: 004</sub> |
 | Oil temperature | ❌ | ✅ <sub>0x420</sub> | ✅ <sub>01: 007</sub> |
 | Intake air temperature | ❌ | ✅ <sub>0x380</sub> | ✅ <sub>01: 004</sub> |
 | Outside temperature | ✅ <sub>0x351</sub> | ✅ <sub>0x420</sub> | ✅ <sub>17: 002</sub> |
 | Fuel level | ❌ | ✅ <sub>0x320</sub> | ✅ <sub>17: 004</sub> |
 | Fuel consumption | ❌ | ✅ <sub>0x480</sub> | ❌ |
-
-### Engine and electrics
-
-| Value | Infotainment CAN | Drivetrain CAN | K-Line |
-|---|---|---|---|
+| &nbsp; | | | |
+| **Engine and electrics** | | | |
 | Battery voltage | ❌ | ❌ | ✅ <sub>01: 004</sub> |
 | Boost pressure, actual + specified | ❌ | ❌ | ✅ <sub>01: 115</sub> |
 | Ambient air pressure | ❌ | 🟡 <sub>0x588 ²</sub> | ✅ <sub>01: 113</sub> |
 | Air mass, injection time, ignition angle | ❌ | ❌ | ✅ <sub>01: 002/003</sub> |
 | Fuel trims (lambda adaptation) | ❌ | ❌ | ✅ <sub>01: 032</sub> |
 | Fault codes | ❌ | ❌ | ✅ |
-
-### Body and instrument cluster
-
-| Value | Infotainment CAN | Drivetrain CAN | K-Line |
-|---|---|---|---|
+| &nbsp; | | | |
+| **Body and instrument cluster** | | | |
 | Odometer | ❌ | ✅ <sub>0x520</sub> | ✅ <sub>17: 002</sub> |
 | Time | ✅ <sub>0x623</sub> | ❌ | ✅ <sub>17: 001</sub> |
 | Date | ✅ <sub>0x623</sub> | ❌ | ❌ |
@@ -88,14 +83,6 @@ The small text is the source: CAN ID, or for K-Line `control unit: measuring blo
 | Hood | ✅ <sub>0x621</sub> | ❌ | ❌ |
 | Turn signals | ❌ | 🟡 <sub>0x320</sub> | ❌ |
 | Dimming / lighting (58d, 58s) | ✅ <sub>0x635</sub> | 🟡 <sub>0x420</sub> | ✅ <sub>17: 003</sub> |
-
-### Infotainment
-
-| Value | Infotainment CAN | Drivetrain CAN | K-Line |
-|---|---|---|---|
-| RNS-E buttons and rotary knob | ✅ <sub>0x461</sub> | ❌ | ❌ |
-| RNS-E TV mode | ✅ <sub>0x661</sub> | ❌ | ❌ |
-| FIS text, radio + phone | ✅ <sub>0x261–0x267</sub> | ❌ | ❌ |
 
 ¹ Only read at 0 km/h so far; not yet compared while driving.  
 ² Sent as an altitude correction factor, not as a pressure.  
