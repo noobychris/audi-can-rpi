@@ -59,9 +59,9 @@ The small text is the source: CAN ID, or for K-Line `control unit: measuring blo
 | Distance pulses | ✅ <sub>0x351</sub> | 🟡 <sub>0x5A0</sub> | ❌ |
 | &nbsp; | | | |
 | **Temperatures and fluids** | | | |
-| Coolant temperature | ✅ <sub>0x353</sub> | ✅ <sub>0x288, 0x420</sub> | ✅ <sub>01: 004</sub> |
+| ⭐ **Coolant temperature** | ✅ <sub>0x353</sub> | ✅ <sub>0x288, 0x420</sub> | ✅ <sub>01: 004</sub> |
 | ⭐ **Oil temperature** | ❌ | ✅ <sub>0x420</sub> | ✅ <sub>01: 007</sub> |
-| Intake air temperature | ❌ | ✅ <sub>0x380</sub> | ✅ <sub>01: 004</sub> |
+| ⭐ **Intake air temperature** | ❌ | ✅ <sub>0x380</sub> | ✅ <sub>01: 004</sub> |
 | Outside temperature | ✅ <sub>0x351</sub> | ✅ <sub>0x420</sub> | ✅ <sub>17: 002</sub> |
 | Fuel level | ❌ | ✅ <sub>0x320</sub> | ✅ <sub>17: 004</sub> |
 | Fuel consumption | ❌ | ✅ <sub>0x480</sub> | ❌ |
