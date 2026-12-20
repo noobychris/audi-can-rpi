@@ -9,7 +9,7 @@ Measured on an Audi A4 B6, 2001, 1.8T (AVJ, Bosch ME7.5). Other models, engines 
 | Combination | What it offers | What is missing | Hardware on the Raspberry Pi | Work / intervention in the car |
 |---|---|---|---|---|
 | **Infotainment CAN only** | control the Raspberry Pi with the RNS-E buttons; show speed, RPM, coolant and outside temperature in the FIS | oil temperature, boost pressure, battery voltage, fuel level | 1x CAN | **Low:** tap the CAN wires at the RNS-E |
-| **Infotainment CAN + K-Line** | additionally oil temperature, boost pressure, battery voltage, intake air temperature and fuel level (in litres) ⁴ in the FIS | fuel consumption; many values at once become slow | 1x CAN + KKL USB cable | **Low:** as above, plus plug the K-Line cable into the OBD port; no further changes to the wiring |
+| ⭐ **Infotainment CAN + K-Line** | additionally oil temperature, boost pressure, battery voltage, intake air temperature and fuel level (in litres) ⁴ in the FIS | fuel consumption; many values at once become slow | 1x CAN + KKL USB cable | **Low:** as above, plus plug the K-Line cable into the OBD port; no further changes to the wiring |
 | **Infotainment CAN + drivetrain CAN** | additionally oil temperature, fuel level, fuel consumption, torque, accelerator pedal and intake air temperature, fast and by listening only | boost pressure, battery voltage | 2x CAN | **Higher:** as above, plus tap the drivetrain CAN at the instrument cluster connector (on the 2001 A4 B6 it is not on the OBD port) |
 | **All three** | everything combined, for example for a virtual cockpit: K-Line only for boost pressure and battery voltage, the rest via CAN | – | 2x CAN + KKL USB cable | **Highest:** tap both CAN buses and plug the K-Line cable into the OBD port |
 
