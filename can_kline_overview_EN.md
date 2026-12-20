@@ -36,7 +36,6 @@ Measured on an Audi A4 B6, 2001, 1.8T (AVJ, Bosch ME7.5). Other models, engines 
 - 🟡 sent on the bus or present in the measuring block, but not yet confirmed on the car
 - ❔ control unit answers, value not checked yet
 - ❌ not available or not found
-- ⭐ values of particular interest that are missing on the infotainment CAN
 
 The small text is the source: CAN ID, or for K-Line `control unit: measuring block` (01 engine, 03 ABS/ESP, 17 instrument cluster).
 
