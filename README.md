@@ -37,6 +37,7 @@ The script can write to the first two lines of the **DIS/FIS** (Driver Informati
 |-------------------------------------|--------------------------------------|-------------------------------|
 | - Speed<br>- RPM<br>- Coolant temperature<br>- Outside temperature (A4 8E only)<br>- Custom speed measurement value<br>- Blank line (no content) | - Title<br>- Artist<br>- Album<br>- Song position<br>- Song duration | - CPU usage<br>- CPU temperature<br>- CPU frequency |
 
+[CAN / K-Line overview (English)](can_kline_overview_EN.md)
 
 **Alternative mode:**  
 It can also display only a single value in the FIS/DIS with a custom title.
