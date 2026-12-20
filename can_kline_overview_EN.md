@@ -48,7 +48,7 @@ The small text is the source: CAN ID, or for K-Line `control unit: measuring blo
 | FIS text, radio + phone | ✅ <sub>0x261–0x267</sub> | ❌ | ❌ |
 | &nbsp; | | | |
 | **Driving** | | | |
-| Speed | ✅ <sub>0x351</sub> | ✅ <sub>0x1A0, 0x320 ¹</sub> | ✅ <sub>01: 001/005 ¹</sub> |
+| ⭐ **Speed** | ✅ <sub>0x351</sub> | ✅ <sub>0x1A0, 0x320 ¹</sub> | ✅ <sub>01: 001/005 ¹</sub> |
 | Engine RPM | ✅ <sub>0x353</sub> | ✅ <sub>0x280</sub> | ✅ <sub>01: 001</sub> |
 | Engine torque | ❌ | ✅ <sub>0x280 + 0x288</sub> | 🟡 <sub>01: 120</sub> |
 | Accelerator pedal | ❌ | ✅ <sub>0x380</sub> | ✅ <sub>01: 062</sub> |
