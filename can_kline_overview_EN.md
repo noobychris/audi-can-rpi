@@ -6,12 +6,15 @@ Measured on an Audi A4 B6, 2001, 1.8T (AVJ, Bosch ME7.5). Other models, engines 
 
 ## Useful combinations
 
-| Combination | What it offers | What is missing | Hardware on the Raspberry Pi | Work / intervention in the car |
-|---|---|---|---|---|
-| **Infotainment CAN only** | control the Raspberry Pi with the RNS-E buttons; show speed, RPM, coolant and outside temperature in the FIS | oil temperature, boost pressure, battery voltage, fuel level | 1x CAN | **Low:** tap the CAN wires at the RNS-E |
-| ⭐ **Infotainment CAN + K-Line** | additionally oil temperature, boost pressure, battery voltage, intake air temperature and fuel level (in litres) ⁴ in the FIS | fuel consumption; many values at once become slow | 1x CAN + KKL USB cable | **Low:** as above, plus plug the K-Line cable into the OBD port; no further changes to the wiring |
-| **Infotainment CAN + drivetrain CAN** | additionally oil temperature, fuel level, fuel consumption, torque, accelerator pedal and intake air temperature, fast and by listening only | boost pressure, battery voltage | 2x CAN | **Higher:** as above, plus tap the drivetrain CAN at the instrument cluster connector (on the 2001 A4 B6 it is not on the OBD port) |
-| **All three** | everything combined, for example for a virtual cockpit: K-Line only for boost pressure and battery voltage, the rest via CAN | – | 2x CAN + KKL USB cable | **Highest:** tap both CAN buses and plug the K-Line cable into the OBD port |
+| Combination | What it offers | FIS display (top 2 lines + center) | What is missing | Hardware on the Raspberry Pi | Work / intervention in the car |
+|---|---|---|---|---|---|
+| **Infotainment CAN only** | • control the Raspberry Pi with the RNS-E buttons<br>• speed<br>• RPM<br>• coolant temperature<br>• outside temperature | ✅ | oil temperature, boost pressure, battery voltage, fuel level | 1x CAN | **Low:** tap the CAN wires at the RNS-E |
+| ⭐ **Infotainment CAN + K-Line** | Infotainment CAN values, plus:<br>• oil temperature<br>• boost pressure<br>• battery voltage<br>• intake air temperature<br>• fuel level (in litres) ⁴ | ✅ | fuel consumption; many values at once become slow | 1x CAN + KKL USB cable | **Low:** as above, plus plug the K-Line cable into the OBD port; no further changes to the wiring |
+| **Infotainment CAN + drivetrain CAN** | Infotainment CAN values, plus:<br>• oil temperature<br>• fuel level<br>• fuel consumption<br>• torque<br>• accelerator pedal<br>• intake air temperature<br>• fast, by listening only | ✅ | boost pressure, battery voltage | 2x CAN | **Higher:** as above, plus tap the drivetrain CAN at the instrument cluster connector (on the 2001 A4 B6 it is not on the OBD port) |
+| **All three** | • everything combined, for example for a virtual cockpit<br>• K-Line only for boost pressure and battery voltage<br>• the rest via CAN | ✅ | – | 2x CAN + KKL USB cable | **Highest:** tap both CAN buses and plug the K-Line cable into the OBD port |
+| **Without infotainment CAN**<br>(only K-Line and/or drivetrain CAN) | • only read values, for example for gauges on a separate display | ❌ | FIS display, control with the RNS-E buttons | KKL USB cable and/or 1x CAN | **Low to higher:** plug the K-Line cable into the OBD port and/or tap the drivetrain CAN |
+
+**FIS display:** showing anything in the FIS always requires the infotainment CAN, both for the top 2 lines and for the center area. K-Line and drivetrain CAN only supply additional values.
 
 **In short:** the drivetrain CAN is enough for oil temperature. Boost pressure and battery voltage need the K-Line.
 
@@ -44,7 +47,8 @@ The small text is the source: CAN ID, or for K-Line `control unit: measuring blo
 | **Infotainment** | | | |
 | RNS-E buttons and rotary knob | ✅ <sub>0x461</sub> | ❌ | ❌ |
 | RNS-E TV mode | ✅ <sub>0x661</sub> | ❌ | ❌ |
-| FIS text, radio + phone | ✅ <sub>0x261–0x267</sub> | ❌ | ❌ |
+| FIS top 2 lines, radio + phone | ✅ <sub>0x261–0x267</sub> | ❌ | ❌ |
+| FIS center area | ✅ <sub>0x6C0, 0x6C1</sub> | ❌ | ❌ |
 | &nbsp; | | | |
 | **Driving** | | | |
 | ⭐ **Speed** | ✅ <sub>0x351</sub> | ✅ <sub>0x1A0, 0x320 ¹</sub> | ✅ <sub>01: 001/005 ¹</sub> |
